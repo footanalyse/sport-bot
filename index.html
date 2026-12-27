@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بوت تحليل المباريات</title>
+<meta name="claude:search" content="صفحة تحليل مباريات كرة القدم بالعربية: تعرض نسب الفوز والتعادل 1X2 وأهداف الطرفين GG/NG وOver وUnder والهانديكاب والنتائج الأكثر احتمالا لمباريات قادمة من الدوري الإنجليزي والإسباني والإيطالي، مع حاسبة لأي مباراة. تشبه مواقع الإحصائيات والتوقعات الرياضية.">
+<style>
+:root{--bg:#f3f5fa;--card:#fff;--ink:#15213b;--mut:#667085;--line:#e2e7f0;--h:#1769e0;--d:#98a2b3;--a:#e8590c;--ok:#12a150;--warn:#b54708;--soft:#eef3fc}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1320;--card:#161f31;--ink:#eef2f9;--mut:#9aa8c0;--line:#26324a;--h:#5aa2ff;--d:#6b7893;--a:#ff8a4c;--ok:#34d399;--warn:#fbbf24;--soft:#1b2740}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.55}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header,main{max-width:600px;margin:0 auto;padding:0 14px}header{padding-top:16px}
+h1{font-size:20px;margin:0 0 2px}.sub{color:var(--mut);font-size:12px;margin:0 0 10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}.tabs button.on{background:var(--h);border-color:var(--h);color:#fff}
+.note{background:var(--soft);border-radius:10px;padding:9px 11px;font-size:12px;color:var(--mut);margin:6px 0 10px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.top{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);gap:8px}
+.tm{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15px;margin:6px 0}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;font-size:12px;font-weight:700;color:#fff}.bar div{display:flex;align-items:center;justify-content:center;min-width:0}
+.bar .h{background:var(--h)}.bar .d{background:var(--d)}.bar .a{background:var(--a)}
+.lab{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{font-size:12px;background:var(--soft);border-radius:999px;padding:3px 10px}.chip.ok{color:var(--ok)}.chip.warn{color:var(--warn)}
+.det{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}.m.open .det{display:block}
+.det h3{font-size:13px;margin:12px 0 6px}
+.row{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}.row span:first-child{flex:0 0 104px}.row .t{flex:1;height:8px;background:var(--line);border-radius:5px;overflow:hidden}.row .t i{display:block;height:100%;background:var(--h)}.row b{flex:0 0 42px;text-align:left;direction:ltr}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sc{display:flex;flex-wrap:wrap;gap:6px}.sc span{background:var(--soft);border-radius:8px;padding:4px 9px;font-size:13px;direction:ltr}
+.txt{font-size:13px;background:var(--soft);border-radius:10px;padding:10px;line-height:1.8}
+.adj{display:flex;gap:8px}.adj label{flex:1;font-size:12px;color:var(--mut)}select,input{width:100%;font:inherit;font-size:15px;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
+.btn{background:var(--h);color:#fff;border:0;border-radius:10px;padding:11px;font:inherit;font-weight:700;width:100%;margin-top:8px;cursor:pointer}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.cal h2{font-size:15px;margin:0 0 8px}.f3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.f3 label,.cal label{font-size:12px;color:var(--mut);display:block}
+.seg{display:flex;gap:6px;margin-bottom:8px}.seg button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px;font:inherit;font-size:13px;cursor:pointer}.seg button.on{background:var(--h);color:#fff;border-color:var(--h)}
+.hide{display:none!important}
+.chat{display:flex;flex-direction:column;gap:8px;margin:8px 0}.bub{max-width:92%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.7}.bub.u{align-self:flex-start;background:var(--h);color:#fff}.bub.b{align-self:flex-end;background:var(--card);border:1px solid var(--line)}
+.sug{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.sug button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 11px;font:inherit;font-size:12px;cursor:pointer}
+.cin{display:flex;gap:6px;position:sticky;bottom:8px;background:var(--bg);padding:6px 0}.cin input{flex:1}.cin button{width:auto;margin:0;padding:0 16px}
+table.tb{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}table.tb th,table.tb td{padding:6px 5px;text-align:center;border-bottom:1px solid var(--line)}table.tb td:nth-child(2),table.tb th:nth-child(2){text-align:right}table.tb th{color:var(--mut);font-weight:600}
+.res{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13px;gap:6px}.res b{direction:ltr;background:var(--soft);padding:2px 9px;border-radius:7px}
+.lgs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}.lgs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;cursor:pointer}.lgs button.on{background:var(--ink);color:var(--bg)}
+.src{font-size:11px;color:var(--mut)}footer{max-width:600px;margin:0 auto;padding:6px 14px 30px;font-size:11px;color:var(--mut)}
+</style>
+<header>
+<div id="langs" class="lgs" style="float:left;margin:0"></div><h1 data-k="title"></h1>
+<p class="sub" id="stamp"></p>
+<div class="tabs" id="tabs"></div>
+</header>
+<main>
+<div class="note" data-k="note"></div>
+<div class="lgs hide" id="lgs"></div>
+<section id="list"></section>
+<section id="today" class="hide"></section>
+<section id="stand" class="hide"></section>
+<section id="resv" class="hide"></section>
+<section id="chatv" class="hide">
+ <div class="chat" id="chat"><div class="bub b" data-k="welcome"></div></div>
+ <div class="note" id="aist"></div>
+ <div class="sug" id="sug"></div>
+ <details class="note"><summary data-k="ai_set"></summary><div style="display:flex;gap:6px;margin-top:8px"><input id="aiu" data-ph="ai_ph" dir="ltr" autocomplete="off"><button class="btn" id="aisv" style="width:auto;margin:0;padding:0 14px" data-k="ai_ok"></button></div></details>
+ <div class="cin"><input id="cq" data-ph="ph" autocomplete="off"><button class="btn" id="cs" data-k="send"></button></div>
+</section>
+<section id="calc" class="hide">
+ <div class="cal">
+  <h2 data-k="calc_h"></h2>
+  <div class="seg"><button id="mA" class="on" data-k="mA"></button><button id="mB" data-k="mB"></button></div>
+  <div id="pA">
+   <div class="f3"><div><label for="c1" data-k="c1"></label><input id="c1" type="number" inputmode="decimal" value="45"></div><div><label for="cx" data-k="cx"></label><input id="cx" type="number" inputmode="decimal" value="27"></div><div><label for="c2" data-k="c2"></label><input id="c2" type="number" inputmode="decimal" value="28"></div></div>
+  </div>
+  <div id="pB" class="hide">
+   <label for="nh" data-k="host"></label><input id="nh" value="">
+   <div class="f3"><div><label for="hw" data-k="w"></label><input id="hw" type="number" inputmode="numeric" value="8"></div><div><label for="hd" data-k="d"></label><input id="hd" type="number" inputmode="numeric" value="4"></div><div><label for="hl" data-k="l"></label><input id="hl" type="number" inputmode="numeric" value="4"></div></div>
+   <label for="na" style="margin-top:8px" data-k="guest"></label><input id="na" value="">
+   <div class="f3"><div><label for="aw" data-k="w"></label><input id="aw" type="number" inputmode="numeric" value="6"></div><div><label for="ad" data-k="d"></label><input id="ad" type="number" inputmode="numeric" value="5"></div><div><label for="al" data-k="l"></label><input id="al" type="number" inputmode="numeric" value="5"></div></div>
+  </div>
+  <button class="btn" id="go" data-k="go"></button>
+ </div>
+ <div id="cout"></div>
+</section>
+</main>
+<footer data-k="foot"></footer>
+<script>
+const D={"leagues":{"epl":"Premier League","laliga":"La Liga","seriea":"Serie A","ligue1":"Ligue 1"},"teams":{"epl":{"ARS":{"n":"Arsenal","w":11,"d":4,"l":1},"BRI":{"n":"Brighton","w":10,"d":3,"l":4},"MCI":{"n":"Man City","w":9,"d":4,"l":3},"LFC":{"n":"Liverpool","w":8,"d":5,"l":3},"AVL":{"n":"Aston Villa","w":7,"d":7,"l":3},"LEE":{"n":"Leeds","w":7,"d":6,"l":4},"BRE":{"n":"Brentford","w":6,"d":8,"l":3},"NEW":{"n":"Newcastle","w":7,"d":4,"l":5},"HUL":{"n":"Hull City","w":6,"d":6,"l":4},"CFC":{"n":"Chelsea","w":7,"d":2,"l":7},"TOT":{"n":"Tottenham","w":6,"d":5,"l":6},"BOU":{"n":"Bournemouth","w":6,"d":5,"l":6},"NFO":{"n":"Nott. Forest","w":4,"d":6,"l":6},"EVE":{"n":"Everton","w":4,"d":6,"l":7},"SUN":{"n":"Sunderland","w":4,"d":5,"l":8},"COV":{"n":"Coventry","w":5,"d":1,"l":10},"FUL":{"n":"Fulham","w":2,"d":7,"l":8},"IPS":{"n":"Ipswich","w":3,"d":4,"l":10},"CRY":{"n":"Crystal Palace","w":3,"d":3,"l":10},"MUN":{"n":"Man United","w":2,"d":5,"l":9}},"laliga":{"BAR":{"n":"Barcelona","w":17,"d":0,"l":1},"RMA":{"n":"Real Madrid","w":14,"d":1,"l":3},"ATM":{"n":"Atlético Madrid","w":12,"d":2,"l":4},"BET":{"n":"Betis","w":9,"d":4,"l":4},"SEV":{"n":"Sevilla","w":8,"d":5,"l":4},"ATH":{"n":"Athletic Bilbao","w":7,"d":6,"l":4},"VIL":{"n":"Villarreal","w":8,"d":3,"l":6},"RSO":{"n":"Real Sociedad","w":8,"d":1,"l":9},"ALA":{"n":"Alavés","w":6,"d":6,"l":5},"ESP":{"n":"Espanyol","w":5,"d":6,"l":6},"RVC":{"n":"Rayo Vallecano","w":6,"d":3,"l":8},"RAC":{"n":"Racing Santander","w":6,"d":3,"l":8},"DEP":{"n":"Deportivo","w":4,"d":7,"l":6},"OSA":{"n":"Osasuna","w":5,"d":4,"l":8},"VCF":{"n":"Valencia","w":4,"d":5,"l":8},"GET":{"n":"Getafe","w":4,"d":4,"l":9},"RCC":{"n":"Celta Vigo","w":2,"d":8,"l":7},"LEV":{"n":"Levante","w":2,"d":7,"l":8},"ELC":{"n":"Elche","w":2,"d":6,"l":9},"MCF":{"n":"Málaga","w":0,"d":5,"l":12}},"seriea":{"LAZ":{"n":"Lazio","w":13,"d":3,"l":0},"INT":{"n":"Inter","w":11,"d":4,"l":1},"ACM":{"n":"AC Milan","w":10,"d":5,"l":1},"ROM":{"n":"Roma","w":10,"d":3,"l":3},"COM":{"n":"Como","w":10,"d":3,"l":3},"JUV":{"n":"Juventus","w":8,"d":3,"l":5},"FRO":{"n":"Frosinone","w":8,"d":3,"l":5},"BFC":{"n":"Bologna","w":7,"d":4,"l":5},"ATA":{"n":"Atalanta","w":6,"d":5,"l":5},"NAP":{"n":"Napoli","w":5,"d":6,"l":5},"TOR":{"n":"Torino","w":5,"d":4,"l":7},"MON":{"n":"Monza","w":6,"d":1,"l":9},"CAG":{"n":"Cagliari","w":5,"d":2,"l":9},"GEN":{"n":"Genoa","w":5,"d":2,"l":9},"SAS":{"n":"Sassuolo","w":4,"d":3,"l":9},"LEC":{"n":"Lecce","w":4,"d":1,"l":11},"FIO":{"n":"Fiorentina","w":3,"d":3,"l":10},"UDI":{"n":"Udinese","w":3,"d":3,"l":10},"VEN":{"n":"Venezia","w":3,"d":2,"l":11},"PAR":{"n":"Parma","w":3,"d":2,"l":11}},"ligue1":{"PSG":{"n":"Paris Saint-Germain","w":11,"d":2,"l":1},"OLM":{"n":"Olympique Marseille","w":9,"d":0,"l":5},"PAR":{"n":"Paris FC","w":7,"d":3,"l":4},"OL":{"n":"Olympique Lyon","w":7,"d":2,"l":5},"ASM":{"n":"AS Monaco","w":6,"d":5,"l":3},"REN":{"n":"Stade Rennais","w":7,"d":2,"l":5},"LIL":{"n":"Lille OSC","w":6,"d":4,"l":4},"FCL":{"n":"FC Lorient","w":6,"d":4,"l":4},"STB":{"n":"Stade Brest","w":6,"d":3,"l":5},"RCL":{"n":"RC Lens","w":6,"d":2,"l":6},"NIC":{"n":"OGC Nice","w":6,"d":2,"l":6},"TFC":{"n":"Toulouse FC","w":4,"d":6,"l":4},"MAN":{"n":"Le Mans FC","w":3,"d":6,"l":5},"EST":{"n":"ESTAC Troyes","w":4,"d":2,"l":8},"RCS":{"n":"Strasbourg","w":4,"d":1,"l":9},"AUX":{"n":"AJ Auxerre","w":3,"d":4,"l":7},"ANG":{"n":"Angers SCO","w":3,"d":2,"l":9},"HAC":{"n":"Le Havre AC","w":2,"d":2,"l":10}}},"matches":[{"lg":"epl","h":"HUL","a":"LFC","t":"2026-12-26 18:30","p":[18.6,21.5,59.9]},{"lg":"epl","h":"NEW","a":"MCI","t":"2026-12-26 21:00","p":[26.3,24.2,49.5]},{"lg":"epl","h":"COV","a":"CFC","t":"2026-12-27 15:00","p":[20,21.9,58.1]},{"lg":"epl","h":"MUN","a":"NFO","t":"2026-12-27 17:30","p":[46.5,25.4,28.1]},{"lg":"epl","h":"CRY","a":"ARS","t":"2026-12-27 20:00","p":[12.7,17.9,69.4]},{"lg":"epl","h":"HUL","a":"LEE","t":"2026-12-29 20:30","p":[19.9,26.2,53.9]},{"lg":"epl","h":"TOT","a":"BRI","t":"2026-12-29 20:30","p":[36,27.1,36.9]},{"lg":"epl","h":"EVE","a":"MCI","t":"2026-12-29 21:15","p":[19.6,22.4,58]},{"lg":"epl","h":"COV","a":"BRE","t":"2026-12-30 20:30","p":[24.3,24.3,51.4]},{"lg":"epl","h":"CRY","a":"BOU","t":"2026-12-30 20:30","p":[26.4,25.2,48.4]},{"lg":"epl","h":"FUL","a":"ARS","t":"2026-12-30 20:30","p":null},{"lg":"epl","h":"MUN","a":"SUN","t":"2026-12-30 20:30","p":null},{"lg":"epl","h":"NEW","a":"NFO","t":"2026-12-30 20:30","p":null},{"lg":"epl","h":"AVL","a":"LFC","t":"2026-12-30 21:15","p":null},{"lg":"epl","h":"IPS","a":"CFC","t":"2026-12-30 21:15","p":null},{"lg":"laliga","h":"RVC","a":"ATM","t":"2027-01-02 14:00","p":[20.8,24.1,55.1]},{"lg":"laliga","h":"LEV","a":"VCF","t":"2027-01-02 16:15","p":[37.5,28.1,34.4]},{"lg":"laliga","h":"RSO","a":"OSA","t":"2027-01-02 18:30","p":[57.7,22.8,19.5]},{"lg":"laliga","h":"ESP","a":"BAR","t":"2027-01-02 21:00","p":[7.8,11.7,80.5]},{"lg":"laliga","h":"VIL","a":"SEV","t":"2027-01-03 14:00","p":[49.1,24.8,26.1]},{"lg":"laliga","h":"RMA","a":"GET","t":"2027-01-03 16:15","p":[87.7,8.4,3.9]},{"lg":"laliga","h":"MCF","a":"ELC","t":"2027-01-03 18:30","p":[36.6,26.8,36.6]},{"lg":"laliga","h":"RAC","a":"ATH","t":"2027-01-03 18:30","p":[22.8,22.6,54.6]},{"lg":"laliga","h":"RCC","a":"DEP","t":"2027-01-03 21:00","p":[50.5,26.6,22.9]},{"lg":"laliga","h":"BET","a":"ALA","t":"2027-01-04 21:00","p":[57.2,22.7,20.1]},{"lg":"seriea","h":"CAG","a":"GEN","t":"2027-01-02 12:30","p":[34.5,31.6,33.9]},{"lg":"seriea","h":"FIO","a":"LAZ","t":"2027-01-02 15:00","p":[28,24.5,47.5]},{"lg":"seriea","h":"TOR","a":"VEN","t":"2027-01-02 15:00","p":[42.2,28.3,29.5]},{"lg":"seriea","h":"ROM","a":"FRO","t":"2027-01-02 18:00","p":[68,16.2,15.8]},{"lg":"seriea","h":"MON","a":"ACM","t":"2027-01-02 20:45","p":[19.8,24.6,55.6]},{"lg":"seriea","h":"INT","a":"SAS","t":"2027-01-03 12:30","p":[79.6,12.3,8.1]},{"lg":"seriea","h":"COM","a":"LEC","t":"2027-01-03 15:00","p":[75.8,14.8,9.4]},{"lg":"seriea","h":"UDI","a":"ATA","t":"2027-01-03 15:00","p":[28.6,25.7,45.7]},{"lg":"seriea","h":"PAR","a":"NAP","t":"2027-01-03 18:00","p":[12.8,18.5,68.7]},{"lg":"seriea","h":"BFC","a":"JUV","t":"2027-01-03 20:45","p":[26.1,28.7,45.2]},{"lg":"ligue1","h":"STB","a":"OLM","t":"2027-01-02 17:00","p":[36.1,26.8,37.1]},{"lg":"ligue1","h":"FCL","a":"AUX","t":"2027-01-02 21:00","p":[54.9,25.4,19.7]},{"lg":"ligue1","h":"ASM","a":"NIC","t":"2027-01-02 21:00","p":[48.4,25.5,26.1]},{"lg":"ligue1","h":"TFC","a":"ANG","t":"2027-01-02 21:00","p":[64.1,20.2,15.7]},{"lg":"ligue1","h":"EST","a":"REN","t":"2027-01-02 21:00","p":[26.4,24.8,48.8]},{"lg":"ligue1","h":"MAN","a":"OL","t":"2027-01-03 15:00","p":[24,26.6,49.4]},{"lg":"ligue1","h":"LIL","a":"RCS","t":"2027-01-03 17:15","p":[48.7,26.7,24.6]},{"lg":"ligue1","h":"PAR","a":"HAC","t":"2027-01-03 17:15","p":[71.1,17.1,11.8]},{"lg":"ligue1","h":"RCL","a":"PSG","t":"2027-01-03 20:45","p":[20,20.7,59.3]},{"lg":"ligue1","h":"OLM","a":"LIL","t":"2027-01-15 20:45","p":[41,27.9,31.1]}],"stamp":"2026-12-26 17:45"};
+const NG=12,BASE={lb:0.249,ha:0.1494,beta:1.712,k0:8};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const LG={
+ar:{dir:'rtl',loc:'ar-TN',days:['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],
+ai_set:'⚙ ربط الذكاء الاصطناعي',ai_ph:'رابط الـWorker (https://...workers.dev)',ai_on:'🤖 الذكاء الاصطناعي مفعّل',ai_off:'الدردشة تخدم بقواعد جاهزة. اربط الذكاء الاصطناعي من ⚙ تحت.',ai_think:'نفكّر...',ai_ok:'OK',lu_btn:'📋 التشكيلة والغيابات',lu_nf:'ما لقيتش المباراة في مصدر التشكيلات.',lu_none:'التشكيلة ما تنشرتش توّا، تظهر قبل المباراة بحوالي ساعة.',lu_xi:'التشكيلة',lu_inj:'غيابات',lu_noinj:'ما فماش غيابات مسجلة.',lu_err:'تعذر تحميل البيانات.',src_o:(n,b)=>`📊 نسب مأخوذة من معدل ${n} مواقع: ${b}`,title:'⚽ بوت تحليل المباريات',note:'النسب احتمالات رياضية، موش ضمان. المصدر: ترتيب الفرق الحقيقي ومعايرة على احتمالات مزوّد بيانات رياضية، والباقي (GG وOver والهانديكاب والنتائج) محسوب بنموذج Poisson. ما فيهاش غيابات ولا تشكيلات، فاستعمل خانة "الغيابات" في كل مباراة.',
+foot:'للتسلية والمعلومة فقط، موش نصيحة رهان. النموذج بسيط ويبقى فيه خطأ: كرة القدم فيها مفاجآت.',
+tab_today:'اليوم',tab_list:'المباريات',tab_stand:'الترتيب',tab_res:'النتائج',tab_chat:'دردشة',tab_calc:'حاسبة',all:'الكل',
+ph:'اكتب سؤالك...',send:'إرسال',welcome:'مرحبا ⚽ نحلل أي مباراة. جرّب تكتب اسم فريقين، مثلا: <bdi>Real Madrid Barcelona</bdi> أو اسم فريق برك.',
+calc_h:'حاسبة أي مباراة',mA:'عندي نسب 1X2',mB:'عندي سجل الفريقين',c1:'فوز الأول %',cx:'تعادل %',c2:'فوز الثاني %',host:'الفريق صاحب الأرض',guest:'الفريق الضيف',w:'فوز',d:'تعادل',l:'خسارة',team1:'الفريق 1',team2:'الفريق 2',first:'الأول',second:'الثاني',go:'حلّل',typenums:'اكتب النسب.',
+win:'فوز',draw:'تعادل',tap:'اضغط للتفاصيل',
+c_est:'تقدير تقريبي',c_clear:'فرق واضح',c_mid:'أفضلية متوسطة',c_open:'مباراة مفتوحة',
+likely:'الأرجح',exact:(s,p)=>`النتيجة الدقيقة الأكثر احتمالا <b dir="ltr">${s}</b> بنسبة ${p}% فقط، وأي نتيجة دقيقة تبقى احتمالها صغير.`,
+goalsl:(g,o,gg)=>`الأهداف المتوقعة ${g}: Over 2.5 = ${o}%، الطرفان يسجلان (GG) = ${gg}%.`,
+rec:(a,x,b,y)=>`السجل: ${a} ${x.w}ف-${x.d}ت-${x.l}خ، و${b} ${y.w}ف-${y.d}ت-${y.l}خ.`,
+contra:'⚠️ تناقض: توقع المزوّد يميل عكس سجل الموسم، فراجع الغيابات والأخبار قبل ما تعتمد عليه.',
+est:'ℹ️ هذا تقدير من سجل الموسم برك، بلا مرجع من المزوّد، فهو أقل دقة.',
+h_sc:'النتائج الأكثر احتمالا',h_1x2:'1X2 والفرصة المزدوجة',h_goals:'الأهداف',gg_l:'GG (الاثنان يسجلان)',h_hcp:'الهانديكاب',hcpn:'−1.5 يعني الفريق يفوز بفارق هدفين أو أكثر، و+1.5 يعني ما يخسرش بفارق هدفين أو أكثر.',h_abs:'غيابات مؤثرة (تحدّث الأرقام)',a0:'ما فماش',a1:'لاعب أساسي',a2:'أكثر من لاعب',
+th_team:'الفريق',th_gp:'لعب',th_w:'ف',th_d:'ت',th_l:'خ',th_gd:'فارق',th_pts:'نقاط',
+none:'ما فماش مباريات.',nolg:'ما فماش مباريات في هذا الدوري توّا.',today_note:'أقوى المباريات ثقة في الفترة القريبة (مرتبة بأعلى احتمال)',res_empty:'النتائج الأخيرة تظهر مباشرة بعد ما تنشر الصفحة على موقعك. هنا في المعاينة فما بياناتش محفوظة للنتائج.',
+live:(n,m,tm)=>`بيانات مباشرة (${n}/${m} دوريات) · تحديث ${tm}`,saved:d=>`بيانات محفوظة بتاريخ ${d} · التحديث المباشر يخدم من موقعك على GitHub`,
+r_odds:'نسب 1X2 معايرة على توقع مزوّد.',r_stat:'تقدير إحصائي من نتائج وأهداف الموسم.',r_hyp:'مباراة افتراضية (الأول صاحب الأرض)، ما فماش موعد قادم بينهم.',r_diff:'الفريقين من دوريين مختلفين، ما نجمش نقارنهم بدقة. جرّب فريقين من نفس الدوري.',
+r_rec:(n,lg,x,g)=>`<b><bdi>${n}</bdi></b> (${lg}): ${x.w} فوز، ${x.d} تعادل، ${x.l} خسارة في ${g} مباراة`+(x.gf!=null?`، الأهداف ${x.gf}:${x.ga}`:'')+'.',r_next:'المباراة الجاية:',r_nonext:'ما لقيتش مباراة قادمة ليه.',
+r_top:'أقوى 3 مباريات ثقة:',r_over:'أكثر مباريات فيها أهداف (Over 2.5):',r_gg:'أعلى احتمال GG:',r_stand:lg=>`ترتيب ${lg} (أول 5):`,r_help:'ما فهمتش مليح 🙂 جرّب: اسم فريقين (مثلا <bdi>Arsenal Chelsea</bdi>)، أو اسم فريق، أو "أقوى مباريات"، "Over"، "GG"، "ترتيب Serie A".',
+exp:'أهداف متوقعة',sug:['أقوى مباريات','Over','GG','ترتيب Serie A']},
+fr:{dir:'ltr',loc:'fr-FR',days:['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],
+ai_set:'⚙ Connecter l’IA',ai_ph:'URL du Worker (https://...workers.dev)',ai_on:'🤖 IA activée',ai_off:'Le chat utilise des règles. Connecte l’IA via ⚙ ci-dessous.',ai_think:'Je réfléchis...',ai_ok:'OK',lu_btn:'📋 Compos et absences',lu_nf:'Match introuvable dans la source des compositions.',lu_none:'Composition pas encore publiée, elle apparaît environ 1 h avant le match.',lu_xi:'Composition',lu_inj:'Absences',lu_noinj:'Aucune absence enregistrée.',lu_err:'Impossible de charger les données.',src_o:(n,b)=>`📊 Probabilités tirées de la moyenne de ${n} bookmakers : ${b}`,title:'⚽ Bot d’analyse de matchs',note:'Les pourcentages sont des probabilités, pas une garantie. Source : classements réels, calés sur les probabilités d’un fournisseur de données sportives ; le reste (BTTS, Over, handicap, scores) est calculé avec un modèle de Poisson. Pas de compositions ni d’absences : utilise la case « Absences » de chaque match.',
+foot:'Pour le plaisir et l’information uniquement, pas un conseil de pari. Le modèle est simple et peut se tromper : le football réserve des surprises.',
+tab_today:'Aujourd’hui',tab_list:'Matchs',tab_stand:'Classement',tab_res:'Résultats',tab_chat:'Chat',tab_calc:'Calculateur',all:'Tous',
+ph:'Pose ta question...',send:'Envoyer',welcome:'Salut ⚽ J’analyse n’importe quel match. Écris deux équipes, par exemple : <bdi>Real Madrid Barcelona</bdi>, ou juste une équipe.',
+calc_h:'Calculateur de match',mA:'J’ai les cotes 1X2',mB:'J’ai le bilan des équipes',c1:'Victoire 1 %',cx:'Nul %',c2:'Victoire 2 %',host:'Équipe à domicile',guest:'Équipe à l’extérieur',w:'Victoires',d:'Nuls',l:'Défaites',team1:'Équipe 1',team2:'Équipe 2',first:'Équipe 1',second:'Équipe 2',go:'Analyser',typenums:'Saisis les pourcentages.',
+win:'Victoire',draw:'Nul',tap:'Touche pour les détails',
+c_est:'Estimation approximative',c_clear:'Favori net',c_mid:'Léger avantage',c_open:'Match ouvert',
+likely:'Le plus probable',exact:(s,p)=>`Score exact le plus probable : <b dir="ltr">${s}</b> (${p}% seulement) ; chaque score précis reste peu probable.`,
+goalsl:(g,o,gg)=>`Buts attendus ${g} : Over 2.5 = ${o}%, les deux équipes marquent (BTTS) = ${gg}%.`,
+rec:(a,x,b,y)=>`Bilan : ${a} ${x.w}V-${x.d}N-${x.l}D, ${b} ${y.w}V-${y.d}N-${y.l}D.`,
+contra:'⚠️ Contradiction : le fournisseur va à l’inverse du bilan de la saison, vérifie les absences et les news avant de t’y fier.',
+est:'ℹ️ Estimation basée uniquement sur la saison, sans référence du fournisseur : moins fiable.',
+h_sc:'Scores les plus probables',h_1x2:'1X2 et double chance',h_goals:'Buts',gg_l:'BTTS (les deux marquent)',h_hcp:'Handicap',hcpn:'−1.5 = l’équipe gagne avec 2 buts d’écart ou plus ; +1.5 = elle ne perd pas avec 2 buts d’écart ou plus.',h_abs:'Absences importantes (met à jour les chiffres)',a0:'Aucune',a1:'Un joueur clé',a2:'Plusieurs joueurs',
+th_team:'Équipe',th_gp:'J',th_w:'V',th_d:'N',th_l:'D',th_gd:'Diff',th_pts:'Pts',
+none:'Aucun match.',nolg:'Aucun match dans cette ligue pour l’instant.',today_note:'Les matchs les plus fiables à venir (triés par probabilité maximale)',res_empty:'Les derniers résultats s’affichent en direct une fois la page publiée sur ton site. Dans cet aperçu, rien n’est enregistré.',
+live:(n,m,tm)=>`Données en direct (${n}/${m} ligues) · mise à jour ${tm}`,saved:d=>`Données enregistrées le ${d} · le direct fonctionne depuis ton site GitHub`,
+r_odds:'1X2 calé sur l’estimation d’un fournisseur.',r_stat:'Estimation statistique d’après résultats et buts de la saison.',r_hyp:'Match hypothétique (la 1re équipe reçoit), aucune date à venir entre elles.',r_diff:'Ces équipes sont dans des ligues différentes : comparaison peu fiable. Essaie deux équipes de la même ligue.',
+r_rec:(n,lg,x,g)=>`<b><bdi>${n}</bdi></b> (${lg}) : ${x.w} victoires, ${x.d} nuls, ${x.l} défaites en ${g} matchs`+(x.gf!=null?`, buts ${x.gf}:${x.ga}`:'')+'.',r_next:'Prochain match :',r_nonext:'Aucun match à venir trouvé.',
+r_top:'Les 3 matchs les plus fiables :',r_over:'Matchs avec le plus de buts (Over 2.5) :',r_gg:'Plus forte probabilité BTTS :',r_stand:lg=>`Classement ${lg} (top 5) :`,r_help:'Je n’ai pas bien compris 🙂 Essaie : deux équipes (ex. <bdi>Arsenal Chelsea</bdi>), une équipe, « meilleurs matchs », « Over », « BTTS », « classement Serie A ».',
+exp:'buts attendus',sug:['Meilleurs matchs','Over','BTTS','Classement Serie A']},
+en:{dir:'ltr',loc:'en-GB',days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+ai_set:'⚙ Connect AI',ai_ph:'Worker URL (https://...workers.dev)',ai_on:'🤖 AI enabled',ai_off:'Chat uses built-in rules. Connect AI via ⚙ below.',ai_think:'Thinking...',ai_ok:'OK',lu_btn:'📋 Line-ups and absences',lu_nf:'Match not found in the line-up source.',lu_none:'Line-up not published yet, it appears about 1h before kick-off.',lu_xi:'Line-up',lu_inj:'Absences',lu_noinj:'No recorded absences.',lu_err:'Could not load the data.',src_o:(n,b)=>`📊 Probabilities from the average of ${n} bookmakers: ${b}`,title:'⚽ Match Analysis Bot',note:'Percentages are probabilities, not guarantees. Source: real league tables, calibrated on a sports data provider’s probabilities; everything else (BTTS, Over, handicap, scores) comes from a Poisson model. No line-ups or injuries: use the “Absences” box on each match.',
+foot:'For fun and information only, not betting advice. The model is simple and can be wrong: football has surprises.',
+tab_today:'Today',tab_list:'Matches',tab_stand:'Table',tab_res:'Results',tab_chat:'Chat',tab_calc:'Calculator',all:'All',
+ph:'Ask a question...',send:'Send',welcome:'Hi ⚽ I can analyse any match. Type two teams, e.g. <bdi>Real Madrid Barcelona</bdi>, or just one team.',
+calc_h:'Match calculator',mA:'I have 1X2 odds',mB:'I have team records',c1:'Home win %',cx:'Draw %',c2:'Away win %',host:'Home team',guest:'Away team',w:'Wins',d:'Draws',l:'Losses',team1:'Team 1',team2:'Team 2',first:'Team 1',second:'Team 2',go:'Analyse',typenums:'Enter the percentages.',
+win:'Win',draw:'Draw',tap:'Tap for details',
+c_est:'Rough estimate',c_clear:'Clear favourite',c_mid:'Slight edge',c_open:'Open match',
+likely:'Most likely',exact:(s,p)=>`Most likely exact score: <b dir="ltr">${s}</b> (only ${p}%); any single exact score stays unlikely.`,
+goalsl:(g,o,gg)=>`Expected goals ${g}: Over 2.5 = ${o}%, both teams to score (BTTS) = ${gg}%.`,
+rec:(a,x,b,y)=>`Record: ${a} ${x.w}W-${x.d}D-${x.l}L, ${b} ${y.w}W-${y.d}D-${y.l}L.`,
+contra:'⚠️ Conflict: the provider leans against the season record, so check absences and news before relying on it.',
+est:'ℹ️ Estimate from season record only, no provider reference: less accurate.',
+h_sc:'Most likely scores',h_1x2:'1X2 and double chance',h_goals:'Goals',gg_l:'BTTS (both score)',h_hcp:'Handicap',hcpn:'−1.5 = the team wins by 2+ goals; +1.5 = it does not lose by 2+ goals.',h_abs:'Key absences (updates the numbers)',a0:'None',a1:'One key player',a2:'Several players',
+th_team:'Team',th_gp:'P',th_w:'W',th_d:'D',th_l:'L',th_gd:'GD',th_pts:'Pts',
+none:'No matches.',nolg:'No matches in this league right now.',today_note:'Most reliable upcoming matches (sorted by top probability)',res_empty:'Latest results show up live once the page is on your own site. Nothing is stored in this preview.',
+live:(n,m,tm)=>`Live data (${n}/${m} leagues) · updated ${tm}`,saved:d=>`Saved data from ${d} · live updates work from your GitHub site`,
+r_odds:'1X2 calibrated on a provider’s estimate.',r_stat:'Statistical estimate from season results and goals.',r_hyp:'Hypothetical match (first team at home), no upcoming fixture between them.',r_diff:'These teams are in different leagues, so a fair comparison is hard. Try two teams from the same league.',
+r_rec:(n,lg,x,g)=>`<b><bdi>${n}</bdi></b> (${lg}): ${x.w} wins, ${x.d} draws, ${x.l} losses in ${g} games`+(x.gf!=null?`, goals ${x.gf}:${x.ga}`:'')+'.',r_next:'Next match:',r_nonext:'No upcoming match found.',
+r_top:'Top 3 most reliable matches:',r_over:'Matches with most goals (Over 2.5):',r_gg:'Highest BTTS probability:',r_stand:lg=>`${lg} table (top 5):`,r_help:'I did not quite get that 🙂 Try: two teams (e.g. <bdi>Arsenal Chelsea</bdi>), one team, “best matches”, “Over”, “BTTS”, “Serie A table”.',
+exp:'expected goals',sug:['Best matches','Over','BTTS','Serie A table']}};
+let lang='ar';try{const s=localStorage.getItem('sb_lang');if(s&&LG[s])lang=s;else{const n=(navigator.language||'').slice(0,2);if(LG[n])lang=n}}catch(e){}
+const tr=k=>LG[lang][k];
+
+function pois(l){const a=[Math.exp(-l)];for(let k=1;k<NG;k++)a.push(a[k-1]*l/k);return a}
+function mat(lh,la){const ph=pois(lh),pa=pois(la),P=[];let s=0;for(let i=0;i<NG;i++){P.push([]);for(let j=0;j<NG;j++){const v=ph[i]*pa[j];P[i].push(v);s+=v}}for(let i=0;i<NG;i++)for(let j=0;j<NG;j++)P[i][j]/=s;return P}
+function hda(P){let H=0,X=0,A=0;for(let i=0;i<NG;i++)for(let j=0;j<NG;j++){if(i>j)H+=P[i][j];else if(i==j)X+=P[i][j];else A+=P[i][j]}return[H,X,A]}
+function solve(H,X,A){const err=x=>{const r=hda(mat(Math.exp(x[0]),Math.exp(x[1])));return(r[0]-H)**2+(r[1]-X)**2+(r[2]-A)**2};let x=[0.2,0],st=0.5,b=err(x);const dirs=s=>[[s,0],[-s,0],[0,s],[0,-s],[s,s],[-s,-s],[s,-s],[-s,s]];while(st>1e-5){let imp=false;for(const d of dirs(st)){const y=[x[0]+d[0],x[1]+d[1]];if(y[0]<-3||y[0]>2||y[1]<-3||y[1]>2)continue;const e=err(y);if(e<b){b=e;x=y;imp=true}}if(!imp)st/=2}return[Math.exp(x[0]),Math.exp(x[1])]}
+const rate=t=>(t.w-t.l)/(t.w+t.d+t.l+BASE.k0);
+function seasonLam(th,ta){const d=rate(th)-rate(ta);return[Math.exp(BASE.lb+BASE.ha+BASE.beta*d/2),Math.exp(BASE.lb-BASE.beta*d/2)]}
+function markets(P){const r={H:0,X:0,A:0,gg:0,o:{},h:{}};const lines=[0.5,1.5,2.5,3.5,4.5];lines.forEach(l=>r.o[l]=0);const hl=[-1.5,-0.5,0.5,1.5];hl.forEach(l=>r.h[l]=0);const sc=[];
+ for(let i=0;i<NG;i++)for(let j=0;j<NG;j++){const p=P[i][j];if(i>j)r.H+=p;else if(i==j)r.X+=p;else r.A+=p;if(i>0&&j>0)r.gg+=p;lines.forEach(l=>{if(i+j>l)r.o[l]+=p});hl.forEach(l=>{if(i-j+l>0)r.h[l]+=p});if(i<6&&j<6)sc.push([i,j,p])}
+ sc.sort((a,b)=>b[2]-a[2]);r.sc=sc.slice(0,6);return r}
+const pc=x=>Math.round(x*100);
+function analyse(lh,la,ctx){const adj=ctx.adj||[0,0];const fa=[1,.93,.86],fd=[1,1.04,1.08];const l1=lh*fa[adj[0]]*fd[adj[1]],l2=la*fa[adj[1]]*fd[adj[0]];const P=mat(l1,l2),m=markets(P);m.lh=l1;m.la=l2;return m}
+function bar(m){const a=pc(m.H),c=pc(m.X),b=100-a-c;return`<div class="bar" dir="ltr"><div class="h" style="width:${a}%">${a}%</div><div class="d" style="width:${c}%">${c}%</div><div class="a" style="width:${b}%">${b}%</div></div>`}
+function rows(arr){return arr.map(r=>`<div class="row"><span>${r[0]}</span><div class="t"><i style="width:${pc(r[1])}%"></i></div><b>${pc(r[1])}%</b></div>`).join('')}
+function text(c,m){const H=m.H,X=m.X,A=m.A;const mx=Math.max(H,X,A);let who=mx==H?`${tr('win')} <bdi>${esc(c.hn)}</bdi>`:mx==A?`${tr('win')} <bdi>${esc(c.an)}</bdi>`:tr('draw');const s=m.sc[0];
+ let t=`${tr('likely')}: ${who} (${pc(mx)}%). ${tr('exact')(s[0]+'-'+s[1],pc(s[2]))}<br>${tr('goalsl')((m.lh+m.la).toFixed(2),pc(m.o[2.5]),pc(m.gg))}`;
+ if(c.th&&c.ta){t+='<br>'+tr('rec')('<bdi>'+esc(c.hn)+'</bdi>',c.th,'<bdi>'+esc(c.an)+'</bdi>',c.ta);
+  const d=rate(c.th)-rate(c.ta);if(c.anch&&Math.abs(d)>0.2&&Math.abs(H-A)>0.15&&(d>0)!=(H>A))t+='<br>'+tr('contra')}
+ if(c.src)t+='<br>'+tr('src_o')(c.src.b.length,esc(c.src.b.join(', ')));
+ if(!c.anch)t+='<br>'+tr('est');return t}
+function conf(m,anch){const mx=Math.max(m.H,m.X,m.A);if(!anch)return[tr('c_est'),'warn'];if(mx>=.6)return[tr('c_clear'),'ok'];if(mx>=.45)return[tr('c_mid'),''];return[tr('c_open'),'warn']}
+function detail(c,id){const m=c.m,W=tr('win'),hn=esc(c.hn),an=esc(c.an),sel=(i,v)=>`<option value="${v}" ${c.adj[i]==v?'selected':''}>${tr('a'+v)}</option>`;
+ return`<div class="det"><div class="txt">${text(c,m)}</div>
+ <h3>${tr('h_sc')}</h3><div class="sc">${m.sc.map(s=>`<span>${s[0]}-${s[1]} · ${pc(s[2])}%</span>`).join('')}</div>
+ <div class="grid2"><div><h3>${tr('h_1x2')}</h3>${rows([[W+' '+hn,m.H],[tr('draw'),m.X],[W+' '+an,m.A],['1X',m.H+m.X],['X2',m.X+m.A],['12',m.H+m.A]])}</div>
+ <div><h3>${tr('h_goals')}</h3>${rows([[tr('gg_l'),m.gg],['NG',1-m.gg],['Over 0.5',m.o[.5]],['Over 1.5',m.o[1.5]],['Over 2.5',m.o[2.5]],['Over 3.5',m.o[3.5]],['Under 2.5',1-m.o[2.5]]])}</div></div>
+ <h3>${tr('h_hcp')}</h3><div class="grid2"><div>${rows([[hn+' −1.5',m.h[-1.5]],[hn+' −0.5',m.h[-.5]],[hn+' +0.5',m.h[.5]],[hn+' +1.5',m.h[1.5]]])}</div><div>${rows([[an+' −1.5',1-m.h[1.5]],[an+' −0.5',1-m.h[.5]],[an+' +0.5',1-m.h[-.5]],[an+' +1.5',1-m.h[-1.5]]])}</div></div>
+ <div class="note" style="margin-top:6px">${tr('hcpn')}</div>
+ ${id!='c'&&AI_URL?infoBlock(c,id):''}<h3>${tr('h_abs')}</h3><div class="adj"><label>${hn}<select data-i="${id}" data-s="0">${sel(0,0)}${sel(0,1)}${sel(0,2)}</select></label><label>${an}<select data-i="${id}" data-s="1">${sel(1,0)}${sel(1,1)}${sel(1,2)}</select></label></div></div>`}
+function when(t){const[a,b]=t.split(' ');const[y,m,d]=a.split('-').map(Number);return LG[lang].days[new Date(Date.UTC(y,m-1,d)).getUTCDay()]+' '+String(d).padStart(2,'0')+'/'+String(m).padStart(2,'0')+' · '+b}
+
+const EL={epl:'eng.1',laliga:'esp.1',seriea:'ita.1',ligue1:'fra.1',bundesliga:'ger.1',eredivisie:'ned.1',belgium:'bel.1',portugal:'por.1'};
+const LN={epl:'Premier League',laliga:'La Liga',seriea:'Serie A',ligue1:'Ligue 1',bundesliga:'Bundesliga',eredivisie:'Eredivisie',belgium:'Jupiler Pro League',portugal:'Liga Portugal'};
+Object.assign(D.leagues,LN);
+const LIVE={},RES={};let TAB='today',LGF='all';
+function tsMs(t){const[a,b]=t.split(' ');const[y,mo,d]=a.split('-').map(Number),[hh,mm]=b.split(':').map(Number);return Date.UTC(y,mo-1,d,hh-1,mm)}
+function tunisStr(iso){const f=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Tunis',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(iso)),g=k=>f.find(p=>p.type==k).value;return`${g('year')}-${g('month')}-${g('day')} ${g('hour')}:${g('minute')}`}
+function gl(t,lg){/* goal-based lambdas when goals known */const T=D.teams[lg];let gp=0,gf=0;Object.values(T).forEach(x=>{if(x.gf!=null){gp+=x.w+x.d+x.l;gf+=x.gf}});return gp>0?gf/gp:null}
+function lamFor(lg,h,a){const T=D.teams[lg],th=T[h],ta=T[a],avg=gl(null,lg);
+ if(avg&&th.gf!=null&&ta.gf!=null){const k=6,g=x=>x.w+x.d+x.l;const at=x=>((x.gf+k*avg)/(g(x)+k))/avg,df=x=>((x.ga+k*avg)/(g(x)+k))/avg;return[avg*1.12*at(th)*df(ta),avg*0.9*at(ta)*df(th)]}
+ return seasonLam(th,ta)}
+const ODDS={};
+function sameT(a,b){const AL={man:'manchester',utd:'united',wolves:'wolverhampton',spurs:'tottenham',psg:'paris',atletico:'atletico'};const f=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/\b(fc|cf|afc|ac|as|sc|cd|ud|rc|ss|us|ssc|fk|sv|kv|kaa|krc|rsc|calcio|club|de|la|the|and|1)\b/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean).map(w=>AL[w]||w);a=f(a);b=f(b);if(!a.length||!b.length)return false;const [S,L]=a.length<=b.length?[a,b]:[b,a];return S.every(w=>L.some(x=>x==w||(w.length>=3&&x.length>=3&&(x.startsWith(w)||w.startsWith(x)))))}
+function oddsFor(lg,hn,an,t){return(ODDS[lg]||[]).find(o=>Math.abs(Date.parse(o.t)-tsMs(t))<36*3600e3&&sameT(o.h,hn)&&sameT(o.a,an))}
+function mk(lg,x,i){const T=D.teams[lg],th=T[x.h],ta=T[x.a];if(!th||!ta)return null;let lam,anch=false,p=x.p,src=null;if(!p){const o=oddsFor(lg,th.n,ta.n,x.t);if(o){p=o.p;src=o}}if(p){const s=p[0]+p[1]+p[2];lam=solve(p[0]/s,p[1]/s,p[2]/s);anch=true}else lam=lamFor(lg,x.h,x.a);
+ const c={i,lg,t:x.t,hn:th.n,an:ta.n,th,ta,lam,anch,src,adj:[0,0],m:null,open:false,info:null};c.m=analyse(lam[0],lam[1],c);return c}
+let items=[];
+function build(){const old={};items.forEach(c=>old[c.lg+c.hn+c.an]=c);items=[];D.matches.forEach(x=>{const c=mk(x.lg,x,items.length);if(c){const o=old[c.lg+c.hn+c.an];if(o){c.open=o.open;c.adj=o.adj;c.info=o.info;c.m=analyse(c.lam[0],c.lam[1],c)}items.push(c)}});items.forEach((c,i)=>c.i=i)}
+function getp(e,n){const s=(e.stats||[]).find(s=>s.name==n);return s?+s.value:0}
+async function jget(u){const r=await fetch(u);if(!r.ok)throw 0;return r.json()}
+async function loadLg(lg){const code=EL[lg],B='https://site.api.espn.com/apis/';
+ const dt=o=>{const d=new Date(Date.now()+o*864e5);return d.toISOString().slice(0,10).replace(/-/g,'')};
+ const [st,fx,rs]=await Promise.all([jget(B+'v2/sports/soccer/'+code+'/standings'),jget(B+'site/v2/sports/soccer/'+code+'/scoreboard?dates='+dt(0)+'-'+dt(14)+'&limit=100'),jget(B+'site/v2/sports/soccer/'+code+'/scoreboard?dates='+dt(-8)+'-'+dt(0)+'&limit=100')]);
+ const ent=(st.children&&st.children[0]?st.children[0].standings.entries:(st.standings||{}).entries)||[];if(ent.length<4)throw 0;
+ const T={};ent.forEach(e=>{const ab=e.team.abbreviation||e.team.shortDisplayName;T[ab]={n:e.team.displayName,w:getp(e,'wins'),d:getp(e,'ties'),l:getp(e,'losses'),gf:getp(e,'pointsFor'),ga:getp(e,'pointsAgainst'),pts:getp(e,'points'),rk:getp(e,'rank')}});
+ const ev=(j,st)=>(j.events||[]).filter(e=>e.status&&e.status.type&&e.status.type.state==st).map(e=>{const c=e.competitions[0].competitors,h=c.find(x=>x.homeAway=='home'),a=c.find(x=>x.homeAway=='away');return{h:h.team.abbreviation,a:a.team.abbreviation,t:tunisStr(e.date),hs:+h.score,as:+a.score}}).filter(x=>T[x.h]&&T[x.a]);
+ D.teams[lg]=T;D.matches=D.matches.filter(m=>m.lg!=lg).concat(ev(fx,'pre').map(x=>({lg,h:x.h,a:x.a,t:x.t,p:null})));RES[lg]=ev(rs,'post');LIVE[lg]=1}
+async function loadAll(){const lgs=Object.keys(EL);for(const lg of lgs){if(!D.teams[lg])D.teams[lg]={}}
+ await Promise.all(lgs.map(l=>loadLg(l).catch(()=>{})));build();render();stampTxt()}
+const lgKeys=()=>Object.keys(D.leagues).filter(k=>D.teams[k]&&Object.keys(D.teams[k]).length);
+function matchCard(c){const m=c.m,cf=conf(m,c.anch),s=m.sc[0],W=tr('win');return`<article class="m ${c.open?'open':''}" data-i="${c.i}"><div class="top"><span>${when(c.t)}</span><span>${D.leagues[c.lg]}</span></div><div class="tm"><bdi>${esc(c.hn)}</bdi><bdi>${esc(c.an)}</bdi></div>${bar(m)}<div class="lab"><span>${W} ${esc(c.hn)}</span><span>${tr('draw')}</span><span>${W} ${esc(c.an)}</span></div><div class="chips"><span class="chip ${cf[1]}">${cf[0]}</span><span class="chip" dir="ltr">${s[0]}-${s[1]}</span><span class="chip">Over 2.5 · ${pc(m.o[2.5])}%</span><span class="chip">GG · ${pc(m.gg)}%</span>${c.src?`<span class="chip ok">📊 ×${c.src.b.length}</span>`:''}</div>${c.open?detail(c,c.i):'<div class="det"></div>'}<div class="lab" style="margin-top:6px"><span>${tr('tap')}</span><span></span></div></article>`}
+const upcoming=()=>items.filter(c=>tsMs(c.t)>Date.now()-2.5*3600e3);
+function draw(){const L=$('list');L.innerHTML=upcoming().filter(c=>LGF=='all'||c.lg==LGF).sort((a,b)=>tsMs(a.t)-tsMs(b.t)).map(matchCard).join('')||`<div class="note">${tr('nolg')}</div>`}
+function drawToday(){const u=upcoming().sort((a,b)=>tsMs(a.t)-tsMs(b.t));let s=u.filter(c=>tsMs(c.t)<Date.now()+36*3600e3);if(s.length<3)s=u.slice(0,8);s=s.sort((a,b)=>Math.max(b.m.H,b.m.X,b.m.A)-Math.max(a.m.H,a.m.X,a.m.A)).slice(0,6);
+ $('today').innerHTML=`<div class="note">${tr('today_note')}</div>`+(s.map(matchCard).join('')||`<div class="note">${tr('none')}</div>`)}
+function drawStand(){const k=LGF=='all'?lgKeys()[0]:LGF,T=D.teams[k]||{};const r=Object.entries(T).map(([ab,x])=>({n:x.n,g:x.w+x.d+x.l,w:x.w,d:x.d,l:x.l,gd:x.gf!=null?x.gf-x.ga:null,p:x.pts!=null?x.pts:3*x.w+x.d})).sort((a,b)=>b.p-a.p||(b.gd||0)-(a.gd||0));
+ $('stand').innerHTML=`<table class="tb" dir="ltr"><tr><th>#</th><th>${tr('th_team')}</th><th>${tr('th_gp')}</th><th>${tr('th_w')}</th><th>${tr('th_d')}</th><th>${tr('th_l')}</th><th>${tr('th_gd')}</th><th>${tr('th_pts')}</th></tr>${r.map((x,i)=>`<tr><td>${i+1}</td><td><bdi>${esc(x.n)}</bdi></td><td>${x.g}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td>${x.gd==null?'-':x.gd}</td><td><b>${x.p}</b></td></tr>`).join('')}</table>`}
+function drawRes(){const k=LGF=='all'?null:LGF;let r=[];Object.keys(RES).forEach(l=>{if(!k||k==l)RES[l].forEach(x=>r.push({l,...x}))});r.sort((a,b)=>b.t<a.t?-1:1);
+ $('resv').innerHTML=r.length?r.slice(0,40).map(x=>{const T=D.teams[x.l];return`<div class="res"><bdi>${esc(T[x.h].n)}</bdi><b>${x.hs}-${x.as}</b><bdi>${esc(T[x.a].n)}</bdi></div>`}).join(''):`<div class="note">${tr('res_empty')}</div>`}
+function stampTxt(){const n=Object.keys(LIVE).length;if(n)$('stamp').textContent=tr('live')(n,Object.keys(EL).length,new Date().toLocaleTimeString(LG[lang].loc,{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Tunis'}));else $('stamp').textContent=tr('saved')(D.stamp.replace(/^(\d+)-(\d+)-(\d+) /,'$3/$2/$1 · '))}
+function statics(){const G=LG[lang];document.documentElement.lang=lang;document.documentElement.dir=G.dir;document.querySelectorAll('[data-k]').forEach(e=>e.innerHTML=tr(e.dataset.k));document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=tr(e.dataset.ph));
+ $('langs').innerHTML=['ar','fr','en'].map(l=>`<button data-g="${l}" class="${l==lang?'on':''}">${l.toUpperCase()}</button>`).join('');$('sug').innerHTML=G.sug.map(s=>`<button>${s}</button>`).join('');stampTxt();if(typeof aiState=='function'&&$('aist'))aiState()}
+function render(){['list','today','stand','resv','chatv','calc'].forEach(i=>$(i).classList.add('hide'));const lg=$('lgs'),show={list:'list',today:'today',stand:'stand',res:'resv',chat:'chatv',calc:'calc'}[TAB];$(show).classList.remove('hide');lg.classList.toggle('hide',!['list','stand','res'].includes(TAB));
+ lg.innerHTML=[['all',tr('all')]].concat(lgKeys().map(k=>[k,D.leagues[k]])).filter(x=>TAB!='stand'||x[0]!='all').map(x=>`<button data-l="${x[0]}" class="${x[0]==(TAB=='stand'&&LGF=='all'?lgKeys()[0]:LGF)?'on':''}">${x[1]}</button>`).join('');
+ if(TAB=='list')draw();if(TAB=='today')drawToday();if(TAB=='stand')drawStand();if(TAB=='res')drawRes();tabs();if(cc)showCalc()}
+function tabs(){const T=[['today','tab_today'],['list','tab_list'],['stand','tab_stand'],['res','tab_res'],['chat','tab_chat'],['calc','tab_calc']];$('tabs').innerHTML=T.map(t=>`<button data-t="${t[0]}" class="${t[0]==TAB?'on':''}">${tr(t[1])}</button>`).join('')}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;TAB=b.dataset.t;render()});
+$('lgs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LGF=b.dataset.l;render()});
+['list','today'].forEach(id=>{$(id).addEventListener('click',e=>{const bt=e.target.closest('[data-lu]');if(bt){loadInfo(+bt.dataset.lu);return}if(e.target.closest('select'))return;const a=e.target.closest('.m');if(!a)return;const c=items[+a.dataset.i];c.open=!c.open;render()});
+$(id).addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;const c=items[+s.dataset.i];c.adj[+s.dataset.s]=+s.value;c.m=analyse(c.lam[0],c.lam[1],c);render()})});
+/* chat */
+const AR={'ريال مدريد':'real madrid','برشلونة':'barcelona','اتلتيكو':'atletico','ليفربول':'liverpool','مانشستر سيتي':'manchester city','مان سيتي':'manchester city','مانشستر يونايتد':'manchester united','ارسنال':'arsenal','أرسنال':'arsenal','تشيلسي':'chelsea','توتنهام':'tottenham','ميلان':'milan','انتر':'inter','إنتر':'inter','يوفنتوس':'juventus','يوفي':'juventus','نابولي':'napoli','روما':'roma','باريس':'paris saint','سان جرمان':'paris saint','مارسيليا':'marseille','ليون':'lyon','موناكو':'monaco','بايرن':'bayern','دورتموند':'dortmund','اياكس':'ajax','أياكس':'ajax','فينورد':'feyenoord','انتويرب':'antwerp','بروج':'brugge','اندرلخت':'anderlecht'};
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function findTeams(q){const n=norm(q);let Q=n;Object.keys(AR).forEach(k=>{if(Q.includes(norm(k)))Q=Q.replace(norm(k),' '+AR[k]+' ')});const res=[];
+ lgKeys().forEach(lg=>Object.entries(D.teams[lg]).forEach(([ab,x])=>{const nm=norm(x.n);let pos=Q.indexOf(nm);if(pos<0){const w=nm.split(' ').filter(z=>z.length>3);const hit=w.find(z=>Q.split(/[^a-z0-9]+/).includes(z));if(hit)pos=Q.indexOf(hit)}if(pos>=0)res.push({lg,ab,x,pos,len:nm.length})}));
+ res.sort((a,b)=>a.pos-b.pos);const out=[];res.forEach(r=>{if(!out.find(o=>o.lg==r.lg&&o.ab==r.ab)&&!out.find(o=>Math.abs(o.pos-r.pos)<3))out.push(r)});return out.slice(0,2)}
+function answerMatch(c,note){const m=c.m,s=m.sc[0],mx=Math.max(m.H,m.X,m.A),W=tr('win'),w=mx==m.H?W+' '+esc(c.hn):mx==m.A?W+' '+esc(c.an):tr('draw');return`<b><bdi>${esc(c.hn)}</bdi> × <bdi>${esc(c.an)}</bdi></b>${c.t?'<br>'+when(c.t):''}<br>1: ${pc(m.H)}% · X: ${pc(m.X)}% · 2: ${pc(m.A)}%<br>${tr('likely')}: ${w}. <b dir="ltr">${s[0]}-${s[1]}</b><br>Over 2.5: ${pc(m.o[2.5])}% · GG: ${pc(m.gg)}% · ${tr('exp')} ${(m.lh+m.la).toFixed(1)}${note?'<br><span class="src">'+note+'</span>':''}`}
+function reply(q){const n=norm(q);const tm=findTeams(q);
+ if(tm.length==2){const [A,B]=tm;let c=items.find(c=>(c.hn==A.x.n&&c.an==B.x.n))||items.find(c=>(c.hn==B.x.n&&c.an==A.x.n));if(c)return answerMatch(c,c.anch?tr('r_odds'):tr('r_stat'));
+  if(A.lg==B.lg){const o={hn:A.x.n,an:B.x.n,th:A.x,ta:B.x,lam:lamFor(A.lg,A.ab,B.ab),adj:[0,0],t:''};o.m=analyse(o.lam[0],o.lam[1],o);return answerMatch(o,tr('r_hyp'))}
+  return tr('r_diff')}
+ if(tm.length==1){const A=tm[0],nx=upcoming().filter(c=>c.hn==A.x.n||c.an==A.x.n).sort((a,b)=>tsMs(a.t)-tsMs(b.t))[0];const g=A.x.w+A.x.d+A.x.l;let t=tr('r_rec')(esc(A.x.n),D.leagues[A.lg],A.x,g);
+  if(nx)t+='<br><br>'+tr('r_next')+'<br>'+answerMatch(nx);else t+='<br>'+tr('r_nonext');return t}
+ if(/classement|ترتيب|table|standing/.test(n+q)){const k=Object.keys(D.leagues).find(l=>n.includes(norm(D.leagues[l])))||lgKeys()[0];const r=Object.values(D.teams[k]).map(x=>({n:x.n,p:x.pts!=null?x.pts:3*x.w+x.d})).sort((a,b)=>b.p-a.p).slice(0,5);return tr('r_stand')(D.leagues[k])+'<br>'+r.map((x,i)=>`${i+1}. <bdi>${esc(x.n)}</bdi> · ${x.p}`).join('<br>')}
+ if(/over|اوفر|أهداف|اهداف|goals|buts/.test(n+q)){const u=upcoming().sort((a,b)=>b.m.o[2.5]-a.m.o[2.5]).slice(0,3);return tr('r_over')+'<br><br>'+u.map(c=>`<bdi>${esc(c.hn)}</bdi> × <bdi>${esc(c.an)}</bdi> · ${pc(c.m.o[2.5])}%`).join('<br>')}
+ if(/gg|btts|الاثنان|الطرفان|deux/.test(n+q)){const u=upcoming().sort((a,b)=>b.m.gg-a.m.gg).slice(0,3);return tr('r_gg')+'<br><br>'+u.map(c=>`<bdi>${esc(c.hn)}</bdi> × <bdi>${esc(c.an)}</bdi> · ${pc(c.m.gg)}%`).join('<br>')}
+ if(/اليوم|today|aujourd|جاية|قادمة|اقوى|أقوى|افضل|أفضل|ثقة|meilleur|best|top|fiable|reliable|prochain|next/.test(n+q)){const u=upcoming().sort((a,b)=>Math.max(b.m.H,b.m.X,b.m.A)-Math.max(a.m.H,a.m.X,a.m.A)).slice(0,3);return u.length?tr('r_top')+'<br><br>'+u.map(c=>answerMatch(c)).join('<br><br>'):tr('none')}
+ return tr('r_help')}
+let AI_URL='';try{AI_URL=localStorage.getItem('sb_ai')||''}catch(e){}
+function aiState(){$('aist').textContent=AI_URL?tr('ai_on'):tr('ai_off');$('aiu').value=AI_URL}
+function plain(c){const m=c.m;return `${c.hn} vs ${c.an} (${D.leagues[c.lg]||''}${c.t?', '+c.t:''}): home win ${pc(m.H)}%, draw ${pc(m.X)}%, away win ${pc(m.A)}%; likeliest score ${m.sc[0][0]}-${m.sc[0][1]}; Over2.5 ${pc(m.o[2.5])}%; BTTS ${pc(m.gg)}%; expected goals ${(m.lh+m.la).toFixed(1)}; basis: ${c.src?'average of '+c.src.b.length+' bookmakers odds ('+c.src.b.join(', ')+')':c.anch?'provider-calibrated odds':'season statistics only (less reliable)'}`+(c.info&&!c.info.err&&!c.info.nf?'; '+((c.info.lu||[]).map(x=>x.t+' XI: '+x.xi.join(', ')).join(' | '))+((c.info.inj||[]).length?'; absences: '+c.info.inj.map(x=>x.t+' '+x.n+(x.r?' ('+x.r+')':'')).join(', '):''):'')}
+function ctxFor(q){const tm=findTeams(q),out=[];tm.forEach(A=>{const x=A.x;out.push(`${x.n} (${D.leagues[A.lg]}): ${x.w}W ${x.d}D ${x.l}L`+(x.gf!=null?`, goals ${x.gf}:${x.ga}`:''))});
+ let ms=[];if(tm.length==2){const A=tm[0].x.n,B=tm[1].x.n;ms=items.filter(c=>(c.hn==A&&c.an==B)||(c.hn==B&&c.an==A));if(!ms.length){const o={hn:A,an:B,lg:tm[0].lg,t:'',lam:lamFor(tm[0].lg,tm[0].ab,tm[1].ab),adj:[0,0],anch:false};o.m=analyse(o.lam[0],o.lam[1],o);ms=[o]}}
+ else if(tm.length==1){ms=upcoming().filter(c=>c.hn==tm[0].x.n||c.an==tm[0].x.n).sort((a,b)=>tsMs(a.t)-tsMs(b.t)).slice(0,2)}
+ else ms=upcoming().sort((a,b)=>Math.max(b.m.H,b.m.X,b.m.A)-Math.max(a.m.H,a.m.X,a.m.A)).slice(0,8);
+ return out.concat(ms.map(plain)).join('\n')}
+async function aiAsk(q){const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),20000);try{const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,c:ctxFor(q),l:lang}),signal:ctl.signal});if(!r.ok)throw 0;const j=await r.json();if(!j.a)throw 0;return esc(j.a).replace(/\n/g,'<br>')}finally{clearTimeout(to)}}
+function infoBlock(c,id){let h=`<h3>${tr('lu_btn')}</h3>`;const i=c.info;
+ if(!i)return h+`<button class="btn" data-lu="${id}">${tr('lu_btn')}</button>`;
+ if(i.err)return h+`<div class="note">${tr('lu_err')}</div><button class="btn" data-lu="${id}">↻</button>`;
+ if(i.nf)return h+`<div class="note">${tr('lu_nf')}</div>`;
+ if(!(i.lu||[]).length)h+=`<div class="note">${tr('lu_none')}</div>`;else h+=i.lu.map(x=>`<div class="txt" style="margin:6px 0"><b><bdi>${esc(x.t)}</bdi></b> ${esc(x.f||'')}<br>${(x.xi||[]).map(esc).join(' · ')}</div>`).join('');
+ h+=`<div class="txt" style="margin:6px 0"><b>${tr('lu_inj')}</b><br>`+((i.inj||[]).length?i.inj.map(x=>`<bdi>${esc(x.t)}</bdi>: ${esc(x.n)}${x.r?' ('+esc(x.r)+')':''}`).join('<br>'):tr('lu_noinj'))+'</div>';return h}
+async function post(b){const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw 0;return r.json()}
+async function loadInfo(i){const c=items[i];if(!c||!AI_URL)return;try{c.info=await post({m:'info',lg:c.lg,h:c.hn,a:c.an,d:new Date(tsMs(c.t)).toISOString().slice(0,10)})}catch(e){c.info={err:1}}render()}
+async function loadOdds(){if(!AI_URL)return;let ch=false;await Promise.all(lgKeys().map(async lg=>{const k='sb_odds_'+lg;let d=null;try{const s=JSON.parse(localStorage.getItem(k)||'null');if(s&&Date.now()-s.ts<432e5&&s.u==AI_URL)d=s.d}catch(e){}
+ if(!d){try{d=await post({m:'odds',lg});try{localStorage.setItem(k,JSON.stringify({ts:Date.now(),u:AI_URL,d}))}catch(e){}}catch(e){d=null}}
+ if(d&&d.length){ODDS[lg]=d;ch=true}}));if(ch){build();render()}}
+function say(h,u){const c=$('chat'),d=document.createElement('div');d.className='bub '+(u?'u':'b');if(u)d.textContent=h;else d.innerHTML=h;c.appendChild(d);d.scrollIntoView({block:'nearest'})}
+async function ask(q){q=q.trim();if(!q)return;say(q,1);$('cq').value='';if(!AI_URL){say(reply(q));return}say(tr('ai_think'));const last=$('chat').lastChild;try{const a=await aiAsk(q);last.innerHTML=a}catch(e){last.innerHTML=reply(q)}last.scrollIntoView({block:'nearest'})}
+$('aisv').onclick=()=>{AI_URL=$('aiu').value.trim();try{localStorage.setItem('sb_ai',AI_URL)}catch(e){}aiState();render();loadOdds()};
+$('cs').onclick=()=>ask($('cq').value);$('cq').addEventListener('keydown',e=>{if(e.key=='Enter')ask($('cq').value)});
+$('sug').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+/* calculator */
+let mode='A';function setMode(x){mode=x;$('mA').classList.toggle('on',x=='A');$('mB').classList.toggle('on',x=='B');$('pA').classList.toggle('hide',x!='A');$('pB').classList.toggle('hide',x!='B')}
+$('mA').onclick=()=>setMode('A');$('mB').onclick=()=>setMode('B');
+let cc=null;
+function showCalc(){if(!cc)return;cc.m=analyse(cc.lam[0],cc.lam[1],cc);$('cout').innerHTML=`<article class="m open"><div class="tm"><bdi>${esc(cc.hn)}</bdi><bdi>${esc(cc.an)}</bdi></div>${bar(cc.m)}<div class="lab"><span>${tr('win')} ${esc(cc.hn)}</span><span>${tr('draw')}</span><span>${tr('win')} ${esc(cc.an)}</span></div>${detail(cc,'c')}</article>`}
+$('go').onclick=()=>{const n=v=>Math.max(0,parseFloat($(v).value)||0);
+ if(mode=='A'){const a=n('c1'),x=n('cx'),b=n('c2'),s=a+x+b;if(s<=0){$('cout').innerHTML=`<div class="note">${tr('typenums')}</div>`;return}cc={hn:tr('first'),an:tr('second'),th:null,ta:null,anch:true,adj:[0,0],lam:solve(a/s,x/s,b/s)}}
+ else{const th={w:n('hw'),d:n('hd'),l:n('hl')},ta={w:n('aw'),d:n('ad'),l:n('al')};cc={hn:$('nh').value||tr('team1'),an:$('na').value||tr('team2'),th,ta,anch:false,adj:[0,0],lam:seasonLam(th,ta)}}
+ showCalc()};
+$('cout').addEventListener('change',e=>{const s=e.target.closest('select');if(!s||!cc)return;cc.adj[+s.dataset.s]=+s.value;showCalc()});
+$('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.g;try{localStorage.setItem('sb_lang',lang)}catch(x){}cc=null;$('cout').innerHTML='';$('chat').innerHTML=`<div class="bub b">${tr('welcome')}</div>`;statics();render()});
+build();statics();aiState();render();loadAll().then(loadOdds);
+window.__t={setLang:l=>{lang=l;statics();render()},solve,mat,markets,hda,seasonLam,items:()=>items,reply,loadLg,D,lamFor};
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
