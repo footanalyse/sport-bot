@@ -221,7 +221,8 @@ async function loadLg(lg){const code=EL[lg],B='';
  const ent=(st.children&&st.children[0]?st.children[0].standings.entries:(st.standings||{}).entries)||[];if(ent.length<4)throw new Error('standings empty');
  const T={};ent.forEach(e=>{const ab=e.team.abbreviation||e.team.shortDisplayName;T[ab]={n:e.team.displayName,w:getp(e,'wins'),d:getp(e,'ties'),l:getp(e,'losses'),gf:getp(e,'pointsFor'),ga:getp(e,'pointsAgainst'),pts:getp(e,'points'),rk:getp(e,'rank')}});
  const ev=(j,st)=>(j.events||[]).filter(e=>e.status&&e.status.type&&e.status.type.state==st).map(e=>{const c=e.competitions[0].competitors,h=c.find(x=>x.homeAway=='home'),a=c.find(x=>x.homeAway=='away');return{h:h.team.abbreviation,a:a.team.abbreviation,t:tunisStr(e.date),hs:+h.score,as:+a.score}}).filter(x=>T[x.h]&&T[x.a]);
- const uq=l=>{const s=new Set();return l.filter(x=>{const k=x.h+x.a+x.t;if(s.has(k))return false;s.add(k);return true})};D.teams[lg]=T;D.matches=D.matches.filter(m=>m.lg!=lg).concat(uq(ev(fx,'pre')).map(x=>({lg,h:x.h,a:x.a,t:x.t,p:null})));RES[lg]=uq(ev(rs,'post'));LIVE[lg]=1}
+ const oldT=D.teams[lg]||{},snap=D.matches.filter(m=>m.lg==lg&&m.p);const withP=x=>{const o=snap.find(m=>oldT[m.h]&&oldT[m.a]&&sameT(oldT[m.h].n,T[x.h].n)&&sameT(oldT[m.a].n,T[x.a].n)&&Math.abs(tsMs(m.t)-tsMs(x.t))<18*3600e3);return o?{lg,h:x.h,a:x.a,t:x.t,p:o.p}:{lg,h:x.h,a:x.a,t:x.t,p:null}};
+ const uq=l=>{const s=new Set();return l.filter(x=>{const k=x.h+x.a+x.t;if(s.has(k))return false;s.add(k);return true})};D.teams[lg]=T;D.matches=D.matches.filter(m=>m.lg!=lg).concat(uq(ev(fx,'pre')).map(withP));RES[lg]=uq(ev(rs,'post'));LIVE[lg]=1}
 async function loadAll(){const lgs=Object.keys(EL);for(const lg of lgs){if(!D.teams[lg])D.teams[lg]={}}
  await Promise.all(lgs.map(l=>loadLg(l).catch(e=>{ERR[l]=(e&&e.message)||String(e)})));build();render();stampTxt()}
 const lgKeys=()=>Object.keys(D.leagues).filter(k=>D.teams[k]&&Object.keys(D.teams[k]).length);
