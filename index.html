@@ -303,7 +303,7 @@ $('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 build();statics();aiState();render();loadAll().then(loadOdds);
 
 /* auth */
-const FBCFG=null;let AMODE='login',FBA=null,AUTHED=!FBCFG;
+const FBCFG={"apiKey":"AIzaSyDEinSLVdYEm_VK5wH3qBvzUpbwSYEj9A0","authDomain":"foot-analyse-abd67.firebaseapp.com","projectId":"foot-analyse-abd67","storageBucket":"foot-analyse-abd67.firebasestorage.app","messagingSenderId":"1050881477753","appId":"1:1050881477753:web:64e7d38fe47e06b7c5d8a8"};let AMODE='login',FBA=null,AUTHED=!FBCFG;
 function authTxt(){$('auT').textContent=tr('au_title');$('auU').textContent=tr('au_user');$('auP').textContent=tr('au_pass');$('au_go').textContent=AMODE=='login'?tr('au_login'):tr('au_reg');$('au_sw').textContent=AMODE=='login'?tr('au_to_reg'):tr('au_to_login');$('alangs').innerHTML=['ar','fr','en'].map(l=>`<button data-g="${l}" class="${l==lang?'on':''}">${l.toUpperCase()}</button>`).join('')}
 $('alangs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('langs').querySelector('[data-g="'+b.dataset.g+'"]').click()}});
 $('au_eye').onclick=()=>{const p=$('au_p'),s=p.type=='password';p.type=s?'text':'password';$('au_eye').textContent=s?'🙈':'👁'};
