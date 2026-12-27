@@ -212,10 +212,11 @@ let items=[];
 function build(){const old={};items.forEach(c=>old[c.lg+c.hn+c.an]=c);items=[];D.matches.forEach(x=>{const c=mk(x.lg,x,items.length);if(c){const o=old[c.lg+c.hn+c.an];if(o){c.open=o.open;c.adj=o.adj;c.info=o.info;c.m=analyse(c.lam[0],c.lam[1],c)}items.push(c)}});items.forEach((c,i)=>c.i=i)}
 function getp(e,n){const s=(e.stats||[]).find(s=>s.name==n);return s?+s.value:0}
 const ERR={};
-async function jget(p){try{const r=await fetch('https://site.api.espn.com/apis/'+p);if(!r.ok)throw new Error('http '+r.status);return await r.json()}catch(e){if(!AI_URL)throw e;return await post({m:'espn',p})}}
+async function jget(p){try{const r=await fetch('https://site.api.espn.com/apis/'+p);if(!r.ok)throw new Error('http '+r.status+' '+p.split('/').slice(-1)[0].split('?')[0]);return await r.json()}catch(e){if(!AI_URL)throw e;try{return await post({m:'espn',p})}catch(x){throw e}}}
+async function jopt(p){try{return await jget(p)}catch(e){const q=p.replace('&limit=100','').replace('?limit=100&','?');if(q!=p){try{return await jget(q)}catch(x){}}return {events:[]}}}
 async function loadLg(lg){const code=EL[lg],B='';
  const dt=o=>{const d=new Date(Date.now()+o*864e5);return d.toISOString().slice(0,10).replace(/-/g,'')};
- const [st,fx,rs]=await Promise.all([jget(B+'v2/sports/soccer/'+code+'/standings'),jget(B+'site/v2/sports/soccer/'+code+'/scoreboard?dates='+dt(0)+'-'+dt(14)+'&limit=100'),jget(B+'site/v2/sports/soccer/'+code+'/scoreboard?dates='+dt(-8)+'-'+dt(0)+'&limit=100')]);
+ const [st,fx,rs]=await Promise.all([jget(B+'v2/sports/soccer/'+code+'/standings'),jopt(B+'site/v2/sports/soccer/'+code+'/scoreboard?dates='+dt(0)+'-'+dt(14)+'&limit=100'),jopt(B+'site/v2/sports/soccer/'+code+'/scoreboard?dates='+dt(-8)+'-'+dt(0)+'&limit=100')]);
  const ent=(st.children&&st.children[0]?st.children[0].standings.entries:(st.standings||{}).entries)||[];if(ent.length<4)throw new Error('standings empty');
  const T={};ent.forEach(e=>{const ab=e.team.abbreviation||e.team.shortDisplayName;T[ab]={n:e.team.displayName,w:getp(e,'wins'),d:getp(e,'ties'),l:getp(e,'losses'),gf:getp(e,'pointsFor'),ga:getp(e,'pointsAgainst'),pts:getp(e,'points'),rk:getp(e,'rank')}});
  const ev=(j,st)=>(j.events||[]).filter(e=>e.status&&e.status.type&&e.status.type.state==st).map(e=>{const c=e.competitions[0].competitors,h=c.find(x=>x.homeAway=='home'),a=c.find(x=>x.homeAway=='away');return{h:h.team.abbreviation,a:a.team.abbreviation,t:tunisStr(e.date),hs:+h.score,as:+a.score}}).filter(x=>T[x.h]&&T[x.a]);
