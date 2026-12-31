@@ -107,7 +107,7 @@ acc_t:'دقة البوت (تتبّع حقيقي)',acc_1x2:'نجاح 1X2',acc_br:
 ph:'اكتب سؤالك...',send:'إرسال',welcome:'مرحبا ⚽ نحلل أي مباراة. جرّب تكتب اسم فريقين، مثلا: <bdi>Real Madrid Barcelona</bdi> أو اسم فريق برك.',
 calc_h:'حاسبة أي مباراة',mA:'عندي نسب 1X2',mB:'عندي سجل الفريقين',c1:'فوز الأول %',cx:'تعادل %',c2:'فوز الثاني %',host:'الفريق صاحب الأرض',guest:'الفريق الضيف',w:'فوز',d:'تعادل',l:'خسارة',team1:'الفريق 1',team2:'الفريق 2',first:'الأول',second:'الثاني',go:'حلّل',typenums:'اكتب النسب.',
 win:'فوز',draw:'تعادل',tap:'اضغط للتفاصيل',
-c_est:'تقدير تقريبي',c_clear:'فرق واضح',c_mid:'أفضلية متوسطة',c_open:'مباراة مفتوحة',
+t_hi:'ثقة قوية',t_mid:'ثقة متوسطة',t_lo:'ثقة ضعيفة',t_acc:'الدقة حسب مستوى الثقة',c_est:'تقدير تقريبي',c_clear:'فرق واضح',c_mid:'أفضلية متوسطة',c_open:'مباراة مفتوحة',
 likely:'الأرجح',exact:(s,p)=>`النتيجة الدقيقة الأكثر احتمالا <b dir="ltr">${s}</b> بنسبة ${p}% فقط، وأي نتيجة دقيقة تبقى احتمالها صغير.`,
 goalsl:(g,o,gg)=>`الأهداف المتوقعة ${g}: Over 2.5 = ${o}%، الطرفان يسجلان (GG) = ${gg}%.`,
 rec:(a,x,b,y)=>`السجل: ${a} ${x.w}ف-${x.d}ت-${x.l}خ، و${b} ${y.w}ف-${y.d}ت-${y.l}خ.`,
@@ -128,7 +128,7 @@ acc_t:'Précision du bot (suivi réel)',acc_1x2:'Réussite 1X2',acc_br:'Score de
 ph:'Pose ta question...',send:'Envoyer',welcome:'Salut ⚽ J’analyse n’importe quel match. Écris deux équipes, par exemple : <bdi>Real Madrid Barcelona</bdi>, ou juste une équipe.',
 calc_h:'Calculateur de match',mA:'J’ai les cotes 1X2',mB:'J’ai le bilan des équipes',c1:'Victoire 1 %',cx:'Nul %',c2:'Victoire 2 %',host:'Équipe à domicile',guest:'Équipe à l’extérieur',w:'Victoires',d:'Nuls',l:'Défaites',team1:'Équipe 1',team2:'Équipe 2',first:'Équipe 1',second:'Équipe 2',go:'Analyser',typenums:'Saisis les pourcentages.',
 win:'Victoire',draw:'Nul',tap:'Touche pour les détails',
-c_est:'Estimation approximative',c_clear:'Favori net',c_mid:'Léger avantage',c_open:'Match ouvert',
+t_hi:'Confiance forte',t_mid:'Confiance moyenne',t_lo:'Confiance faible',t_acc:'Précision par niveau de confiance',c_est:'Estimation approximative',c_clear:'Favori net',c_mid:'Léger avantage',c_open:'Match ouvert',
 likely:'Le plus probable',exact:(s,p)=>`Score exact le plus probable : <b dir="ltr">${s}</b> (${p}% seulement) ; chaque score précis reste peu probable.`,
 goalsl:(g,o,gg)=>`Buts attendus ${g} : Over 2.5 = ${o}%, les deux équipes marquent (BTTS) = ${gg}%.`,
 rec:(a,x,b,y)=>`Bilan : ${a} ${x.w}V-${x.d}N-${x.l}D, ${b} ${y.w}V-${y.d}N-${y.l}D.`,
@@ -149,7 +149,7 @@ acc_t:'Bot accuracy (real tracking)',acc_1x2:'1X2 hit rate',acc_br:'Brier score'
 ph:'Ask a question...',send:'Send',welcome:'Hi ⚽ I can analyse any match. Type two teams, e.g. <bdi>Real Madrid Barcelona</bdi>, or just one team.',
 calc_h:'Match calculator',mA:'I have 1X2 odds',mB:'I have team records',c1:'Home win %',cx:'Draw %',c2:'Away win %',host:'Home team',guest:'Away team',w:'Wins',d:'Draws',l:'Losses',team1:'Team 1',team2:'Team 2',first:'Team 1',second:'Team 2',go:'Analyse',typenums:'Enter the percentages.',
 win:'Win',draw:'Draw',tap:'Tap for details',
-c_est:'Rough estimate',c_clear:'Clear favourite',c_mid:'Slight edge',c_open:'Open match',
+t_hi:'High confidence',t_mid:'Medium confidence',t_lo:'Low confidence',t_acc:'Accuracy by confidence level',c_est:'Rough estimate',c_clear:'Clear favourite',c_mid:'Slight edge',c_open:'Open match',
 likely:'Most likely',exact:(s,p)=>`Most likely exact score: <b dir="ltr">${s}</b> (only ${p}%); any single exact score stays unlikely.`,
 goalsl:(g,o,gg)=>`Expected goals ${g}: Over 2.5 = ${o}%, both teams to score (BTTS) = ${gg}%.`,
 rec:(a,x,b,y)=>`Record: ${a} ${x.w}W-${x.d}D-${x.l}L, ${b} ${y.w}W-${y.d}D-${y.l}L.`,
@@ -185,6 +185,7 @@ function text(c,m){const H=m.H,X=m.X,A=m.A;const mx=Math.max(H,X,A);let who=mx==
   const d=rate(c.th)-rate(c.ta);if(c.anch&&Math.abs(d)>0.2&&Math.abs(H-A)>0.15&&(d>0)!=(H>A))t+='<br>'+tr('contra')}
  if(c.src)t+='<br>'+tr('src_o')(c.src.b.length,esc(c.src.b.join(', ')));
  if(!c.anch)t+='<br>'+tr('est');return t}
+const tierOf=p=>p>=.55?['🟢',tr('t_hi')]:p>=.45?['🟡',tr('t_mid')]:['🔴',tr('t_lo')];
 function conf(m,anch){const mx=Math.max(m.H,m.X,m.A);if(!anch)return[tr('c_est'),'warn'];if(mx>=.6)return[tr('c_clear'),'ok'];if(mx>=.45)return[tr('c_mid'),''];return[tr('c_open'),'warn']}
 function statBlock(c){const a=c.th,b=c.ta;if(!a||!b)return'';const g=x=>x.w+x.d+x.l,av=(f,x)=>x.gf!=null&&g(x)?(f=='f'?x.gf/g(x):x.ga/g(x)).toFixed(2):'-',P=x=>x.pts!=null?x.pts:3*x.w+x.d;
  const R=[[tr('s_rk'),a.rk||'-',b.rk||'-'],[tr('s_pts'),P(a),P(b)],[tr('s_gp'),g(a),g(b)],[tr('s_rec'),a.w+'-'+a.d+'-'+a.l,b.w+'-'+b.d+'-'+b.l],[tr('s_win'),pc(a.w/(g(a)||1))+'%',pc(b.w/(g(b)||1))+'%'],[tr('s_gf'),a.gf!=null?a.gf+':'+a.ga:'-',b.gf!=null?b.gf+':'+b.ga:'-'],[tr('s_af'),av('f',a),av('f',b)],[tr('s_aa'),av('a',a),av('a',b)]];if(c.lg&&c.hk&&c.ak){const f1=formDots(c.lg,c.hk),f2=formDots(c.lg,c.ak);if(f1!='-'||f2!='-')R.push([tr('fm_t'),f1,f2])}
@@ -247,7 +248,7 @@ function favs(){try{return JSON.parse(localStorage.getItem(FK)||'[]')}catch(e){r
 const fkey=(lg,k)=>lg+'|'+k;
 function isFav(c){const F=favs();return F.includes(fkey(c.lg,c.hk))||F.includes(fkey(c.lg,c.ak))}
 function togFav(c,side){const F=favs(),ks=side?[fkey(c.lg,c.hk),fkey(c.lg,c.ak)]:[];const on=ks.some(k=>F.includes(k));const n=on?F.filter(k=>!ks.includes(k)):F.concat(ks.filter(k=>!F.includes(k)));try{localStorage.setItem(FK,JSON.stringify(n))}catch(e){}}
-function matchCard(c){const m=c.m,cf=conf(m,c.anch),s=m.sc[0],W=tr('win');return`<article class="m ${c.open?'open':''}" data-i="${c.i}"><div class="top"><span>${when(c.t)}</span><span>${D.leagues[c.lg]} <b class="star" data-fav="${c.i}" style="cursor:pointer;font-size:18px">${isFav(c)?"★":"☆"}</b></span></div><div class="tm"><bdi>${esc(c.hn)}</bdi><bdi>${esc(c.an)}</bdi></div>${bar(m)}<div class="lab"><span>${W} ${esc(c.hn)}</span><span>${tr('draw')}</span><span>${W} ${esc(c.an)}</span></div><div class="chips"><span class="chip ${cf[1]}">${cf[0]}</span><span class="chip" dir="ltr">${s[0]}-${s[1]}</span><span class="chip">Over 2.5 · ${pc(m.o[2.5])}%</span><span class="chip">GG · ${pc(m.gg)}%</span>${c.src?`<span class="chip ok">📊 ×${c.src.b.length}</span>`:''}</div>${c.open?detail(c,c.i):'<div class="det"></div>'}<div class="lab" style="margin-top:6px"><span>${tr('tap')}</span><span></span></div></article>`}
+function matchCard(c){const m=c.m,cf=conf(m,c.anch),s=m.sc[0],W=tr('win');return`<article class="m ${c.open?'open':''}" data-i="${c.i}"><div class="top"><span>${when(c.t)}</span><span>${D.leagues[c.lg]} <b class="star" data-fav="${c.i}" style="cursor:pointer;font-size:18px">${isFav(c)?"★":"☆"}</b></span></div><div class="tm"><bdi>${esc(c.hn)}</bdi><bdi>${esc(c.an)}</bdi></div>${bar(m)}<div class="lab"><span>${W} ${esc(c.hn)}</span><span>${tr('draw')}</span><span>${W} ${esc(c.an)}</span></div><div class="chips"><span class="chip">${tierOf(Math.max(m.H,m.X,m.A)).join(' ')}</span><span class="chip ${cf[1]}">${cf[0]}</span><span class="chip" dir="ltr">${s[0]}-${s[1]}</span><span class="chip">Over 2.5 · ${pc(m.o[2.5])}%</span><span class="chip">GG · ${pc(m.gg)}%</span>${c.src?`<span class="chip ok">📊 ×${c.src.b.length}</span>`:''}</div>${c.open?detail(c,c.i):'<div class="det"></div>'}<div class="lab" style="margin-top:6px"><span>${tr('tap')}</span><span></span></div></article>`}
 const upcoming=()=>items.filter(c=>tsMs(c.t)>Date.now()-2.5*3600e3);
 function draw(){const L=$('list');L.innerHTML=upcoming().filter(c=>LGF=='all'||c.lg==LGF).sort((a,b)=>tsMs(a.t)-tsMs(b.t)).map(matchCard).join('')||`<div class="note">${tr('nolg')}</div>`}
 function drawToday(){const u=upcoming().filter(c=>LGF=='all'||c.lg==LGF).sort((a,b)=>tsMs(a.t)-tsMs(b.t));let s=u.filter(c=>tsMs(c.t)<Date.now()+36*3600e3);if(s.length<3)s=u.slice(0,8);s=s.slice(0,40);const fv=u.filter(isFav).slice(0,10);
@@ -268,7 +269,7 @@ function accStats(){const P=pload(),S={n:0,hit:0,br:0,o:0,oh:0,g:0,gh:0,an:0,ah:
   S.n++;const ok=mx==out;{const b=S.bins[pr[mx]<.45?0:pr[mx]<.55?1:pr[mx]<.65?2:3];b[0]++;b[1]+=pr[mx];if(ok)b[2]++}if(ok)S.hit++;if(p.a){S.an++;if(ok)S.ah++}S.br+=pr.reduce((a,v,i)=>a+(v-(i==out?1:0))**2,0);
   S.o++;if((p.o>=.5)==(r.hs+r.as>2.5))S.oh++;S.g++;if((p.g>=.5)==(r.hs>0&&r.as>0))S.gh++}));return S}
 function accBlock(){const S=accStats(),P=Object.keys(pload()).length;const pct=(a,b)=>b?Math.round(100*a/b)+'%':'–';
- return `<article class="m open" style="padding:10px"><h3>${tr('acc_t')}</h3>`+(S.n?`<div class="txt">${tr('acc_1x2')}: <b>${pct(S.hit,S.n)}</b> (${S.hit}/${S.n})<br>Over 2.5: <b>${pct(S.oh,S.o)}</b> · GG/NG: <b>${pct(S.gh,S.g)}</b><br>${tr('acc_br')}: <b>${(S.br/S.n).toFixed(3)}</b> <small>(0.667 = ${tr('acc_rand')})</small>`+(S.an?`<br>${tr('acc_odds')}: <b>${pct(S.ah,S.an)}</b> (${S.ah}/${S.an})`:'')+`</div>`+(S.n>=10?`<div class="note"><b>${tr('cal_t')}</b><br>`+S.bins.map((b,i)=>b[0]?`${['<45%','45-55%','55-65%','≥65%'][i]}: ${tr('cal_p')} ${Math.round(100*b[1]/b[0])}% → ${tr('cal_a')} <b>${Math.round(100*b[2]/b[0])}%</b> (${b[0]})`:'').filter(Boolean).join('<br>')+`<br><small>${tr('cal_n')}</small></div>`:''):`<div class="note">${tr('acc_none')} (${P})</div>`)+`<div class="note">${tr('acc_note')}</div></article>`}
+ return `<article class="m open" style="padding:10px"><h3>${tr('acc_t')}</h3>`+(S.n?`<div class="txt">${tr('acc_1x2')}: <b>${pct(S.hit,S.n)}</b> (${S.hit}/${S.n})<br>Over 2.5: <b>${pct(S.oh,S.o)}</b> · GG/NG: <b>${pct(S.gh,S.g)}</b><br>${tr('acc_br')}: <b>${(S.br/S.n).toFixed(3)}</b> <small>(0.667 = ${tr('acc_rand')})</small>`+(S.an?`<br>${tr('acc_odds')}: <b>${pct(S.ah,S.an)}</b> (${S.ah}/${S.an})`:'')+`</div>`+(S.n>=5?(()=>{const bb=S.bins,T=[[bb[2][0]+bb[3][0],bb[2][2]+bb[3][2],'🟢',tr('t_hi')],[bb[1][0],bb[1][2],'🟡',tr('t_mid')],[bb[0][0],bb[0][2],'🔴',tr('t_lo')]];return`<div class="note"><b>${tr('t_acc')}</b><br>`+T.map(t=>t[0]?`${t[2]} ${t[3]}: <b>${pct(t[1],t[0])}</b> (${t[1]}/${t[0]})`:`${t[2]} ${t[3]}: –`).join('<br>')+`</div>`})():'')+(S.n>=10?`<div class="note"><b>${tr('cal_t')}</b><br>`+S.bins.map((b,i)=>b[0]?`${['<45%','45-55%','55-65%','≥65%'][i]}: ${tr('cal_p')} ${Math.round(100*b[1]/b[0])}% → ${tr('cal_a')} <b>${Math.round(100*b[2]/b[0])}%</b> (${b[0]})`:'').filter(Boolean).join('<br>')+`<br><small>${tr('cal_n')}</small></div>`:''):`<div class="note">${tr('acc_none')} (${P})</div>`)+`<div class="note">${tr('acc_note')}</div></article>`}
 
 /* LIVE + FINISHED with analysis */
 const pkey=(l,h,a,t)=>l+'|'+h+'|'+a+'|'+String(t).slice(0,10);
@@ -292,7 +293,7 @@ function liveCard(l,x){const T=D.teams[l],an=liveAn(l,x),pre=an.pre;return`<arti
 function resAn(l,x){const k=pkey(l,x.h,x.a,x.t),p=pload()[k];let H,X,A,o,g,xg=null,post=false;
  if(p){H=p.H;X=p.X;A=p.A;o=p.o;g=p.g;if(p.l)xg=p.l[0]+p.l[1]}else{try{const lam=lamFor(l,x.h,x.a),m=analyse(lam[0],lam[1],{adj:[0,0]});H=m.H;X=m.X;A=m.A;o=m.o[2.5];g=m.gg;xg=m.lh+m.la;post=true}catch(e){return''}}
  const pr=[H,X,A],mx=pr.indexOf(Math.max(...pr)),out=x.hs>x.as?0:x.hs==x.as?1:2,ov=x.hs+x.as>2.5,bt=x.hs>0&&x.as>0,L=['1','X','2'],ic=b=>b?'✅':'❌';
- return`<div class="note" style="margin-top:4px">🎯 ${tr('an_pred')} <b>${L[mx]}</b> (${pc(pr[mx])}%) ${ic(mx==out)} · Over 2.5 ${pc(o)}% ${ic((o>=.5)==ov)} · GG ${pc(g)}% ${ic((g>=.5)==bt)}`+(xg!=null?`<br>⚽ ${tr('an_xg')} ${xg.toFixed(1)} → ${x.hs+x.as}`:'')+(post?`<br><small>${tr('an_post')}</small>`:'')+`</div>`}
+ return`<div class="note" style="margin-top:4px">🎯 ${tr('an_pred')} <b>${L[mx]}</b> (${pc(pr[mx])}%) ${tierOf(pr[mx])[0]} ${ic(mx==out)} · Over 2.5 ${pc(o)}% ${ic((o>=.5)==ov)} · GG ${pc(g)}% ${ic((g>=.5)==bt)}`+(xg!=null?`<br>⚽ ${tr('an_xg')} ${xg.toFixed(1)} → ${x.hs+x.as}`:'')+(post?`<br><small>${tr('an_post')}</small>`:'')+`</div>`}
 function resCard(l,x){const T=D.teams[l];return`<div class="res" style="display:block"><div style="display:flex;justify-content:space-between;align-items:center"><bdi>${esc(T[x.h].n)}</bdi><b>${x.hs}-${x.as}</b><bdi>${esc(T[x.a].n)}</bdi></div>${tl(l,x)}${resAn(l,x)}</div>`}
 function drawLive(){const k=LGF=='all'?null:LGF,lv=[],dn=[];Object.keys(LIV).forEach(l=>{if(!k||k==l)LIV[l].forEach(x=>lv.push({l,x}))});
  const lim=Date.now()-48*3600e3;Object.keys(RES).forEach(l=>{if(!k||k==l)RES[l].forEach(x=>{if(tsMs(x.t)>lim)dn.push({l,x})})});dn.sort((a,b)=>b.x.t<a.x.t?-1:1);
