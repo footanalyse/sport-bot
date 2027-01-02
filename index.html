@@ -234,8 +234,10 @@ function getp(e,n){const s=(e.stats||[]).find(s=>s.name==n);return s?+s.value:0}
 const ERR={};
 async function jget(p){try{const r=await fetch('https://site.api.espn.com/apis/'+p);if(!r.ok)throw new Error('http '+r.status+' '+p.split('/').slice(-1)[0].split('?')[0]);return await r.json()}catch(e){if(!AI_URL)throw e;try{return await post({m:'espn',p})}catch(x){throw e}}}
 const dtf=o=>new Date(Date.now()+o*864e5).toISOString().slice(0,10).replace(/-/g,'');
-async function sb(code,a,b){const base='site/v2/sports/soccer/'+code+'/scoreboard?dates=';try{return await jget(base+dtf(a)+'-'+dtf(b))}catch(e){}
- const rs=await Promise.all(Array.from({length:b-a+1},(_,k)=>jget(base+dtf(a+k)).catch(()=>({events:[]}))));return{events:rs.flatMap(r=>r.events||[])}}
+async function sb(code,a,b){const base='site/v2/sports/soccer/'+code+'/scoreboard?dates=';try{const j=await jget(base+dtf(a)+'-'+dtf(b));if((j.events||[]).length)return j}catch(e){}
+ let bad=0;const rs=await Promise.all(Array.from({length:b-a+1},(_,k)=>jget(base+dtf(a+k)).catch(()=>jget(base+dtf(a+k))).catch(()=>{bad++;return{events:[]}})));const events=rs.flatMap(r=>r.events||[]);
+ /* ne jamais remplacer les matchs par une liste vide si des requêtes ont échoué */
+ if(bad&&!events.length)throw new Error('scoreboard '+code);if(bad&&a<=0&&b>=0&&!rs[-a].events.length)throw new Error('scoreboard '+code);return{events}}
 function evOf(T,j,st){return(j.events||[]).filter(e=>e.status&&e.status.type&&e.status.type.state==st).map(e=>{const c=e.competitions[0].competitors,h=c.find(x=>x.homeAway=='home'),a=c.find(x=>x.homeAway=='away'),S=e.status||{};return{h:h.team.abbreviation,a:a.team.abbreviation,t:tunisStr(e.date),hs:+h.score,as:+a.score,clk:S.displayClock||'',det:(S.type&&(S.type.shortDetail||S.type.detail))||'',per:S.period||0,ev:((e.competitions[0].details)||[]).map(d=>({m:(d.clock&&d.clock.displayValue)||'',s:(d.team&&String(d.team.id)==String(h.team.id))?'h':'a',n:(d.athletesInvolved&&d.athletesInvolved[0]&&d.athletesInvolved[0].displayName)||'',k:d.scoringPlay?'g':d.redCard?'r':d.yellowCard?'y':'o',og:!!d.ownGoal,pk:!!d.penaltyKick})).filter(q=>q.k!='o')}}).filter(x=>T[x.h]&&T[x.a])}
 async function loadLg(lg){const code=EL[lg],B='';
  const [st,fx,rs]=await Promise.all([jget(B+'v2/sports/soccer/'+code+'/standings'),sb(code,0,9),sb(code,-6,0)]);
